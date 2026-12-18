@@ -1,0 +1,27 @@
+{
+  "provider": "local",
+  "cloud": {
+    "base_url": "",
+    "model": "",
+    "api_key_env": "MISORA_API_KEY",
+    "context": 8192
+  },
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model_path": "models/Qwen3.5-4B-Q4_K_M.gguf",
+  "model_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+  "model_alias": "qwen3.5-4b",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "ctx": 8192,
+  "max_reply_tokens": 1024,
+  "n_gpu_layers": 99,
+  "thinking": false,
+  "server_exe": "bin/llama-server.exe",
+  "voice": {
+    "speak_replies": true,
+    "tts_voice": "bf_emma",
+    "tts_speed": 1.0,
+    "stt_model": "base.en",
+    "cpu_threads": 4
+  }
+}

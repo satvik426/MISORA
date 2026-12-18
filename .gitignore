@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.cache/
+
+# Your data: chat memory, logs
+data/
+logs/
+
+# Secrets and personal settings
+.env
+.env.*
+!.env.example
+llm/config.local.json
+persona.local.md
+*.key
+secrets.json
+
+# Downloaded runtimes and models (large; setup.ps1 fetches them)
+llm/bin/
+llm/models/
+llm/downloads/
+llm/logs/
+llm/*.pid
+voice/models/
+
+# Build output
+build/
+dist/
