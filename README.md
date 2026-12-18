@@ -126,8 +126,18 @@ lets you search, delete or clear what MISORA remembers.
 
 ## Licences
 
-MISORA is released under the MIT License (see `LICENSE`). Bundled third-party files:
-three.js (MIT, `static\libs\LICENSE-MIT.txt`) and Instrument Serif (SIL OFL 1.1,
-`static\fonts\instrument-serif\OFL.txt`). Downloaded by setup: llama.cpp (MIT), the Qwen3.5 model
-(licence on its Hugging Face page), Kokoro-82M (Apache 2.0) and faster-whisper (MIT). Kokoro's text front end uses
-phonemizer and espeak-ng, which are GPL-3.0.
+MISORA is released under the MIT License (see `LICENSE`).
+
+Bundled in this repository: three.js (MIT, `static\libs\LICENSE-MIT.txt`) and Instrument
+Serif (SIL OFL 1.1, `static\fonts\instrument-serif\OFL.txt`).
+
+The release build also bundles llama.cpp (MIT), the Kokoro-82M voice (Apache 2.0),
+faster-whisper (MIT) and the Python packages listed in `requirements.txt`. Some of these are
+GPL-3.0: phonemizer and espeak-ng (the voice's text front end) and MouseInfo (used by
+PyAutoGUI). They are included unmodified. Every component's licence is listed in
+`THIRD-PARTY-NOTICES.txt` next to `MISORA.exe`, with full texts in its `licenses` folder;
+`packaging\notices.py` generates both. The local model (Qwen3.5 4B) is downloaded from its
+Hugging Face page, where its licence is published.
+
+MISORA is provided as is, without warranty. PC control acts on your computer: only turn it
+on if you understand what it can do.

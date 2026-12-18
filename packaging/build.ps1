@@ -34,6 +34,9 @@ if (-not $Release) { Copy-Tree 'llm\models' 'llm\models' }
 foreach ($f in 'llm\config.json', 'persona.md', 'LICENSE', 'README.md') {
     Copy-Item (Join-Path $root $f) (Join-Path $int $f) -Force
 }
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $app 'LICENSE.txt') -Force
+& $py (Join-Path $PSScriptRoot 'notices.py') $app
+if ($LASTEXITCODE -ne 0) { throw 'Collecting licence notices failed' }
 $size = (Get-ChildItem $app -Recurse | Measure-Object Length -Sum).Sum / 1GB
 Write-Host ("Built {0}\MISORA.exe ({1:N1} GB)" -f $app, $size)
 if ($Release) {
