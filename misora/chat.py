@@ -16,6 +16,15 @@ def strip_thinking(text: str) -> str:
     return _THINK.sub("", text)
 
 
+# Plain chat has no tools. Without this the model says "Opening YouTube now" and does nothing.
+NO_TOOLS_NOTE = (
+    "\n\nIn this conversation you cannot act on the computer: you cannot open apps, websites "
+    "or YouTube, search the web, or use the mouse and keyboard. If the user asks for that, "
+    "say you can't right now and that they can turn on \"Let MISORA use this PC\" in "
+    "Settings. Never say you have done it."
+)
+
+
 class Chat:
     def __init__(self, llm_cfg: dict, memory: Memory, system_prompt: str):
         self.cfg = llm_cfg
@@ -42,7 +51,8 @@ class Chat:
             - estimate_tokens(user_text)
         )
         history = self.memory.context_window(max(budget, 0))
-        return [{"role": "system", "content": self.system_prompt}, *history, {"role": "user", "content": user_text}]
+        system = self.system_prompt + NO_TOOLS_NOTE
+        return [{"role": "system", "content": system}, *history, {"role": "user", "content": user_text}]
 
     async def _complete(self, messages: list[dict]) -> AsyncIterator[str]:
         stream = await self.client.chat.completions.create(
