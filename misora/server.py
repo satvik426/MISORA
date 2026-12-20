@@ -80,7 +80,9 @@ async def guard(request: Request, call_next):
             return _forbidden("Cross-site request blocked.")
         if request.headers.get("sec-fetch-site") == "cross-site":
             return _forbidden("Cross-site request blocked.")
-        if not secrets.compare_digest(request.headers.get("x-misora-token", ""), API_TOKEN):
+        # /api/health stays open so the app can tell when its server is up (it shares no data).
+        if path != "/api/health" and not secrets.compare_digest(
+                request.headers.get("x-misora-token", ""), API_TOKEN):
             return _forbidden("Missing or wrong session token. Reload the page.")
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
